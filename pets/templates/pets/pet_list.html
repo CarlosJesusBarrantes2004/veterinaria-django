@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Pacientes | Listado
+{% endblock %}
+{% block header_title %}
+  Gestión de Pacientes (Mascotas)
+{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-bandaid me-2 text-info"></i> Pacientes Registrados</h2>
+    <a href="{% url 'pets:pet_create' %}" class="btn btn-success shadow-sm"><i class="bi bi-plus-circle-fill me-1"></i> Añadir Paciente</a>
+  </div>
+
+  <div class="card shadow border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th scope="col" class="py-3 px-4">Nombre</th>
+              <th scope="col" class="py-3 px-4 d-none d-md-table-cell">Especie / Raza</th>
+              <th scope="col" class="py-3 px-4">Dueño Principal</th>
+              <th scope="col" class="py-3 px-4 text-center d-none d-sm-table-cell">F. Nacimiento</th>
+              <th scope="col" class="py-3 px-4 text-center">Estado</th>
+              <th scope="col" class="py-3 px-4 text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pet in pets %}
+              <tr>
+                <td class="px-4 fw-bold">
+                  <a href="{% url 'pets:pet_detail' pk=pet.pk %}" class="text-decoration-none text-dark">{{ pet.name }}</a>
+                </td>
+                <td class="px-4 text-muted d-none d-md-table-cell">{{ pet.species.name|default:'N/A' }} / {{ pet.breed|default:'N/A' }}</td>
+                <td class="px-4">
+                  {% with primary_owner=pet.primary_owner %}
+                    {% if primary_owner %}
+                      <a href="{% url 'clients:client_detail' pk=primary_owner.pk %}" class="text-primary">{{ primary_owner.last_name }}</a>
+                    {% else %}
+                      <span class="text-danger">Sin dueño</span>
+                    {% endif %}
+                  {% endwith %}
+                </td>
+                <td class="px-4 text-center d-none d-sm-table-cell">{{ pet.date_of_birth|default:'N/A' }}</td>
+                <td class="px-4 text-center">
+                  <span class="badge rounded-pill {% if pet.is_active %}
+                      
+                      bg-success
+
+                    {% else %}
+                      
+                      bg-danger
+
+                    {% endif %}">
+                    {% if pet.is_active %}
+                      Activo
+                    {% else %}
+                      Inactivo
+                    {% endif %}
+                  </span>
+                </td>
+                <td class="text-center">
+                  <a href="{% url 'pets:pet_detail' pk=pet.pk %}" class="btn btn-sm btn-outline-info me-1" title="Ver Historial"><i class="bi bi-file-earmark-medical"></i></a>
+                  <a href="{% url 'pets:pet_update' pk=pet.pk %}" class="btn btn-sm btn-outline-warning" title="Editar Mascota"><i class="bi bi-pencil"></i></a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="6" class="text-center p-5 text-muted">
+                  <i class="bi bi-pet me-2"></i> No hay pacientes registrados aún.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

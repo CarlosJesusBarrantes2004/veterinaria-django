@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Formulario Consulta
+{% endblock %}
+{% block header_title %}
+  Registro de Acto Clínico
+{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <h2 class="mb-4">
+        {% if form.instance.pk %}
+          ✍️ Editar Consulta #{{ form.instance.pk }}
+        {% else %}
+          📝 Nueva Consulta
+        {% endif %}
+      </h2>
+
+      <div class="card shadow border-0">
+        <div class="card-body p-4">
+          <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="row g-3">
+              <h5 class="mt-2 mb-3 text-danger"><i class="bi bi-clipboard-check-fill me-2"></i> Información General</h5>
+
+              <div class="col-md-4">
+                <label for="{{ form.appointment.id_for_label }}" class="form-label fw-bold">{{ form.appointment.label }}</label>
+                {{ form.appointment }}
+                {% for error in form.appointment.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.pet.id_for_label }}" class="form-label fw-bold">{{ form.pet.label }}</label>
+                {{ form.pet }}
+                {% for error in form.pet.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.veterinarian.id_for_label }}" class="form-label fw-bold">{{ form.veterinarian.label }}</label>
+                {{ form.veterinarian }}
+                {% for error in form.veterinarian.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-12">
+                <label for="{{ form.reason.id_for_label }}" class="form-label fw-bold">{{ form.reason.label }}</label>
+                {{ form.reason }}
+                {% for error in form.reason.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.event_type.id_for_label }}" class="form-label fw-bold">{{ form.event_type.label }}</label>
+                {{ form.event_type }}
+                {% for error in form.event_type.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <h5 class="mt-4 mb-3 text-info"><i class="bi bi-thermometer-half me-2"></i> Signos Vitales</h5>
+
+              <div class="col-md-4">
+                <label for="{{ form.weight_kg.id_for_label }}" class="form-label fw-bold">{{ form.weight_kg.label }}</label>
+                <div class="input-group">
+                  {{ form.weight_kg }}
+                  <span class="input-group-text">kg</span>
+                </div>
+                {% for error in form.weight_kg.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.temperature.id_for_label }}" class="form-label fw-bold">{{ form.temperature.label }}</label>
+                <div class="input-group">
+                  {{ form.temperature }}
+                  <span class="input-group-text">°C</span>
+                </div>
+                {% for error in form.temperature.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <h5 class="mt-4 mb-3 text-success"><i class="bi bi-bug-fill me-2"></i> Diagnóstico y Tratamiento</h5>
+
+              <div class="col-12">
+                <label for="{{ form.diagnosis.id_for_label }}" class="form-label fw-bold">{{ form.diagnosis.label }}</label>
+                {{ form.diagnosis }}
+                {% for error in form.diagnosis.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <div class="col-12">
+                <label for="{{ form.treatment.id_for_label }}" class="form-label fw-bold">{{ form.treatment.label }}</label>
+                {{ form.treatment }}
+                {% for error in form.treatment.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <hr class="mt-4" />
+            <div class="d-flex justify-content-end">
+              <a href="{% url 'history:consultation_list' %}" class="btn btn-outline-secondary me-2">Cancelar</a>
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-save me-1"></i>
+                {% if form.instance.pk %}
+                  Guardar Cambios
+                {% else %}
+                  Registrar Consulta
+                {% endif %}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

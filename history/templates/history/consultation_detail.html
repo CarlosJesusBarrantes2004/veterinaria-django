@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Consulta de {{ consultation.pet.name }} - {{ consultation.date|date:'Y-m-d' }}
+{% endblock %}
+
+{% block content %}
+  <div class="container mt-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Detalles de la Consulta #{{ consultation.pk }}</h4>
+      </div>
+      <div class="card-body">
+        <h5 class="card-title mb-3">Información del Paciente</h5>
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <strong>Mascota:</strong>
+            <a href="{% url 'pets:pet_detail' pk=consultation.pet.pk %}">{{ consultation.pet.name }}</a>
+          </div>
+          <div class="col-md-6">
+            <strong>Fecha:</strong>
+            {{ consultation.date|date:'d/m/Y H:i' }}
+          </div>
+        </div>
+
+        <hr />
+
+        <h5 class="card-title mb-3">Detalles Médicos</h5>
+
+        <div class="mb-3">
+          <strong>Veterinario a cargo:</strong>
+          {{ consultation.veterinarian.name }} {{ consultation.veterinarian.last_name }}
+        </div>
+
+        <div class="mb-3">
+          <strong>Motivo de la Consulta:</strong>
+          <p class="border p-3 rounded bg-light">{{ consultation.reason|linebreaksbr }}</p>
+        </div>
+
+        <div class="mb-3">
+          <strong>Diagnóstico:</strong>
+          <p class="border p-3 rounded bg-light">{{ consultation.diagnosis|linebreaksbr }}</p>
+        </div>
+
+        <div class="mb-3">
+          <strong>Tratamiento y Notas:</strong>
+          <p class="border p-3 rounded bg-light">{{ consultation.treatment|linebreaksbr }}</p>
+        </div>
+      </div>
+      <div class="card-footer text-end">
+        <a href="{% url 'pets:pet_detail' pk=consultation.pet.pk %}" class="btn btn-secondary">Volver a Mascota</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

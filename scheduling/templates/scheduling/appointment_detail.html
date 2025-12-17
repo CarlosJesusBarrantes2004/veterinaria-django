@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}
+  Cita | Detalle
+{% endblock %}
+{% block header_title %}
+  Detalle de la Cita
+{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-calendar-event me-2 text-primary"></i> Cita Programada</h2>
+
+    <div>
+      {% if consultation_exists %}
+        <span class="badge bg-success fs-6 me-2">Consulta Registrada</span>
+      {% else %}
+        <a href="{% url 'history:consultation_create' %}?appointment_id={{ appointment.pk }}" class="btn btn-success shadow-sm me-2"><i class="bi bi-journal-medical me-1"></i> Generar Consulta</a>
+      {% endif %}
+
+      <a href="{% url 'scheduling:appointment_update' pk=appointment.pk %}" class="btn btn-warning shadow-sm"><i class="bi bi-pencil-fill me-1"></i> Editar Cita</a>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-6">
+      <div class="card shadow border-0 mb-4">
+        <div class="card-header bg-light fw-bold">Información de la Cita</div>
+        <div class="card-body">
+          <dl class="row">
+            <dt class="col-sm-4">Paciente:</dt>
+            <dd class="col-sm-8"><a href="{% url 'pets:pet_detail' pk=appointment.pet.pk %}">{{ appointment.pet.name }}</a></dd>
+
+            <dt class="col-sm-4">Cliente:</dt>
+            <dd class="col-sm-8"><a href="{% url 'clients:client_detail' pk=appointment.client.pk %}">{{ appointment.client.last_name }}, {{ appointment.client.name }}</a></dd>
+
+            <dt class="col-sm-4">Veterinario:</dt>
+            <dd class="col-sm-8">{{ appointment.veterinarian.username }}</dd>
+
+            <dt class="col-sm-4">Motivo:</dt>
+            <dd class="col-sm-8">{{ appointment.reason }}</dd>
+
+            <dt class="col-sm-4">Estado:</dt>
+            <dd class="col-sm-8"><span class="badge bg-info">{{ appointment.get_status_display }}</span></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow border-0 mb-4">
+        <div class="card-header bg-light fw-bold">Horario</div>
+        <div class="card-body">
+          <p>
+            <strong>Inicio:</strong> {{ appointment.start_time|date:'d/m/Y H:i' }}
+          </p>
+          <p>
+            <strong>Fin:</strong> {{ appointment.end_time|date:'d/m/Y H:i' }}
+          </p>
+          {% if consultation_exists %}
+            <hr />
+            <p class="text-success fw-bold">
+              <i class="bi bi-check-circle-fill"></i> Esta cita tiene un registro de consulta asociado.
+            </p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

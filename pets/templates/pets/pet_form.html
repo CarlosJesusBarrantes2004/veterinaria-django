@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Formulario Paciente
+{% endblock %}
+{% block header_title %}
+  {% if form.instance.pk %}
+    Editar Paciente: {{ form.instance.name }}
+  {% else %}
+    Registro de Nuevo Paciente
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <h2 class="mb-4">
+        {% if form.instance.pk %}
+          ✍️ Editar Ficha de Mascota
+        {% else %}
+          ➕ Registrar Nueva Mascota
+        {% endif %}
+      </h2>
+
+      <div class="card shadow border-0">
+        <div class="card-body p-4">
+          <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="row g-3">
+              <h5 class="mt-4 mb-3 text-primary"><i class="bi bi-info-circle-fill me-2"></i> Datos Generales</h5>
+
+              <div class="col-md-6">
+                <label for="{{ form.name.id_for_label }}" class="form-label fw-bold">{{ form.name.label }}</label>
+                {{ form.name }}
+                {% for error in form.name.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.species.id_for_label }}" class="form-label fw-bold">{{ form.species.label }}</label>
+                {{ form.species }}
+                {% for error in form.species.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.breed.id_for_label }}" class="form-label fw-bold">{{ form.breed.label }}</label>
+                {{ form.breed }}
+                {% for error in form.breed.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.gender.id_for_label }}" class="form-label fw-bold">{{ form.gender.label }}</label>
+                {{ form.gender }}
+                {% for error in form.gender.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.date_of_birth.id_for_label }}" class="form-label fw-bold">{{ form.date_of_birth.label }}</label>
+                {{ form.date_of_birth }}
+                {% for error in form.date_of_birth.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.color.id_for_label }}" class="form-label fw-bold">{{ form.color.label }}</label>
+                {{ form.color }}
+                {% for error in form.color.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              <h5 class="mt-4 mb-3 text-primary"><i class="bi bi-person-check-fill me-2"></i> Asignación de Dueños</h5>
+
+              <div class="col-md-6">
+                <label for="{{ form.primary_owner.id_for_label }}" class="form-label fw-bold">{{ form.primary_owner.label }}</label>
+                {{ form.primary_owner }}
+                <div class="form-text text-muted">Seleccione el dueño principal.</div>
+                {% for error in form.primary_owner.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.emergency_contact.id_for_label }}" class="form-label fw-bold">{{ form.emergency_contact.label }}</label>
+                {{ form.emergency_contact }}
+                <div class="form-text text-muted">Contacto en caso de emergencia.</div>
+                {% for error in form.emergency_contact.errors %}
+                  <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+              </div>
+
+              {% if form.instance.pk %}
+                <div class="col-12 mt-4">
+                  <div class="form-check form-switch">
+                    {{ form.is_active }}
+                    <label class="form-check-label fw-bold" for="{{ form.is_active.id_for_label }}">{{ form.is_active.label }}</label>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+
+            <hr class="mt-4" />
+            <div class="d-flex justify-content-end">
+              <a href="{% url 'pets:pet_list' %}" class="btn btn-outline-secondary me-2">Cancelar</a>
+              <button type="submit" class="btn btn-success">
+                <i class="bi bi-save me-1"></i>
+                {% if form.instance.pk %}
+                  Guardar Cambios
+                {% else %}
+                  Registrar Paciente
+                {% endif %}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

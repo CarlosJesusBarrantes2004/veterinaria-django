@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Catálogos | Especies
+{% endblock %}
+{% block header_title %}
+  Gestión de Especies
+{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-list-check me-2 text-info"></i> Listado de Especies</h2>
+    <a href="{% url 'catalogs:species_create' %}" class="btn btn-primary shadow-sm"><i class="bi bi-plus-circle-fill me-1"></i> Añadir Especie</a>
+  </div>
+
+  <div class="card shadow border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th scope="col" class="py-3 px-4">Nombre</th>
+              <th scope="col" class="py-3 px-4">Código</th>
+              <th scope="col" class="py-3 px-4 d-none d-md-table-cell">Creado</th>
+              <th scope="col" class="py-3 px-4 text-center">Activa</th>
+              <th scope="col" class="py-3 px-4 text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for species in species_list %}
+              <tr>
+                <td class="px-4 fw-bold">{{ species.name }}</td>
+                <td class="px-4 text-muted">{{ species.code }}</td>
+                <td class="px-4 text-muted d-none d-md-table-cell">{{ species.created_at|date:'d M, Y' }}</td>
+                <td class="px-4 text-center">
+                  <span class="badge rounded-pill {% if species.is_active %}
+                      bg-success
+                    {% else %}
+                      bg-danger
+                    {% endif %}">
+                    {% if species.is_active %}
+                      Sí
+                    {% else %}
+                      No
+                    {% endif %}
+                  </span>
+                </td>
+                <td class="text-center">
+                  <a href="{% url 'catalogs:species_update' pk=species.pk %}" class="btn btn-sm btn-outline-warning" title="Editar/Desactivar"><i class="bi bi-pencil"></i></a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="5" class="text-center p-5 text-muted">
+                  <i class="bi bi-x-circle me-2"></i> No hay especies registradas.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

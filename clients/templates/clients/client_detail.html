@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Cliente | Detalle
+{% endblock %}
+{% block header_title %}
+  Detalle del Cliente
+{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-person-vcard me-2 text-info"></i> Ficha de {{ client.name }} {{ client.last_name }}</h2>
+    <a href="{% url 'clients:client_update' pk=client.pk %}" class="btn btn-warning shadow-sm"><i class="bi bi-pencil-fill me-1"></i> Editar Cliente</a>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-7">
+      <div class="card shadow border-0 mb-4">
+        <div class="card-header bg-light fw-bold">Información Personal y Contacto</div>
+        <div class="card-body">
+          <dl class="row">
+            <dt class="col-sm-4">Nombres:</dt>
+            <dd class="col-sm-8">{{ client.name }}</dd>
+
+            <dt class="col-sm-4">Apellidos:</dt>
+            <dd class="col-sm-8">{{ client.last_name }}</dd>
+
+            <dt class="col-sm-4">Identificación (DNI):</dt>
+            <dd class="col-sm-8">{{ client.identification_number }}</dd>
+
+            <dt class="col-sm-4">Teléfono:</dt>
+            <dd class="col-sm-8">{{ client.phone }}</dd>
+
+            <dt class="col-sm-4">Email:</dt>
+            <dd class="col-sm-8">{{ client.email|default:'No registrado' }}</dd>
+
+            <dt class="col-sm-4">Dirección:</dt>
+            <dd class="col-sm-8">{{ client.address|default:'No especificada' }}</dd>
+          </dl>
+        </div>
+        <div class="card-footer text-muted small">Registrado el: {{ client.created_at|date:'d/m/Y H:i' }} | Última modificación: {{ client.updated_at|date:'d/m/Y H:i' }}</div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow border-0 mb-4">
+        <div class="card-header bg-secondary text-white fw-bold">
+          <i class="bi bi-bandaid me-2"></i> Mascotas a su Cargo
+        </div>
+        <div class="card-body p-0">
+          <ul class="list-group list-group-flush">
+            {% for pet_data in associated_pets_data %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                  <a href="{% url 'pets:pet_detail' pk=pet_data.pet.pk %}" class="fw-bold text-decoration-none">{{ pet_data.pet.name }}</a>
+                  <small class="text-muted d-block">{{ pet_data.pet.species.name }} / {{ pet_data.pet.breed|default:'Sin raza' }}</small>
+                </div>
+                <span class="badge rounded-pill {% if pet_data.role == 'OWNER' %}
+                    bg-primary
+                  {% else %}
+                    bg-info
+                  {% endif %}">
+                  {{ pet_data.get_role_display }}
+                </span>
+              </li>
+            {% empty %}
+              <li class="list-group-item text-center text-muted py-4">
+                <i class="bi bi-box me-2"></i> Este cliente no tiene mascotas registradas.
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="card shadow border-0">
+        <div class="card-header bg-light fw-bold">Estado del Cliente</div>
+        <div class="card-body">
+          <p>
+            <strong>Estado:</strong>
+            <span class="badge rounded-pill {% if client.is_active %}
+                bg-success
+              {% else %}
+                bg-danger
+              {% endif %}">
+              {% if client.is_active %}
+                Activo
+              {% else %}
+                Inactivo
+              {% endif %}
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
